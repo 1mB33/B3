@@ -35,7 +35,7 @@ bool AppMetadata::LoadMetadata( StringView metadataPath )
     Metadata metadata {};
     String   buffer;
 
-    FileStream metadataFile( metadataPath.cbegin(), ios_base::in );
+    FileStream metadataFile( String(metadataPath), ios_base::in );
     if ( !metadataFile.is_open() || metadataFile.bad() )
     {
         return false;
