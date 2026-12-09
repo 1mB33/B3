@@ -1,10 +1,10 @@
-#include "AppMetadata.hpp"
-#include "AppResources.hpp"
 #if defined( __linux__ )
 #    ifndef B33_ENTRY_POINT_HPP
 #        define B33_ENTRY_POINT_HPP
 
 #        include <AppStatus.hpp>
+#        include <AppMetadata.hpp>
+#        include <AppResources.hpp>
 #        include "Synchronization/DeltaTime.hpp"
 #        include "../../EngineLoop.hpp"
 #        include "Tests/TestMaster.hpp"

@@ -2,6 +2,8 @@
 #    ifndef B33_ENTRY_POINT_HPP
 #        define B33_ENTRY_POINT_HPP
 
+#        include <AppMetadata.hpp>
+#        include <AppResources.hpp>
 #        include "../../B33System.hpp"
 #        include "Synchronization/DeltaTime.hpp"
 #        include "../../EngineLoop.hpp"
