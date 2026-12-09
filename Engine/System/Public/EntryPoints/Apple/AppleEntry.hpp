@@ -10,6 +10,9 @@
 
 int main( int, char *[] )
 {
+    using ::B33::App::AppMetadata;
+    using ::B33::App::AppResources;
+
     ::B33::Core::Debug::Logger::Get().Log( ::B33::Core::Debug::Info, L"Starting B33..." );
 #        if defined( _B33_ONLY_TESTS )
     ::B33::Core::Tests::TestMaster::Get().Run();
@@ -21,6 +24,8 @@ int main( int, char *[] )
 #        if defined( _B33_TESTS )
     ::B33::Core::Tests::TestMaster::Get().Run();
 #        endif // defined (_B33_TESTS)
+
+    AppMetadata::Get().LoadMetadata( AppResources::Get().GetExecutablePathA() + "/metadata.conf" );
 
     ::B33::System::EngineLoop engineLoop = {};
     ::B33::Core::DeltaTime    dt         = {};

@@ -1,3 +1,5 @@
+#include "AppMetadata.hpp"
+#include "AppResources.hpp"
 #if defined( __linux__ )
 #    ifndef B33_ENTRY_POINT_HPP
 #        define B33_ENTRY_POINT_HPP
@@ -9,6 +11,8 @@
 
 int main( int, char *[] )
 {
+    using ::B33::App::AppMetadata;
+    using ::B33::App::AppResources;
     using ::B33::App::AppStatus;
     using ::B33::Core::DeltaTime;
     using ::B33::Core::Debug::Error;
@@ -29,6 +33,8 @@ int main( int, char *[] )
 #        if defined( _B33_TESTS )
     TestMaster::Get().Run();
 #        endif // defined (_B33_TESTS)
+
+    AppMetadata::Get().LoadMetadata( AppResources::Get().GetExecutablePathA() + "/metadata.conf" );
 
     EngineLoop engineLoop = {};
     DeltaTime  dt         = {};

@@ -5,6 +5,7 @@ SET(BEE_APPLICATION_SOURCE_OBJECTIVE_CPP
 SET(BEE_APPLICATION_SOURCE
     "${CMAKE_CURRENT_SOURCE_DIR}/Private/AppStatus.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/Private/AppResources.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Private/AppMetadata.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/Private/Window/BaseWindowDetails.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/Private/Window/WindowPolicy/Linux/X11ErrorHandling.hpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/Private/Window/WindowPolicy/Linux/BasicLinuxPolicy.cpp"
@@ -25,6 +26,7 @@ SET(BEE_APPLICATION_HEADRES
     "${CMAKE_CURRENT_SOURCE_DIR}/Public/B33App.h"
     "${CMAKE_CURRENT_SOURCE_DIR}/Public/AppStatus.hpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/Public/AppResources.hpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Public/AppMetadata.hpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/Public/Window/WindowPolicy/IWindowPolicy.hpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/Public/Window/WindowPolicy/Linux/BasicLinuxPolicy.hpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/Public/Window/WindowPolicy/Linux/GameLinuxPolicy.hpp"

@@ -1,5 +1,6 @@
 #include "B33Rendering.h"
 
+#include <AppMetadata.hpp>
 #include "Vulkan/Instance.hpp"
 
 namespace B33::Rendering
@@ -121,12 +122,14 @@ VkInstance Instance::CreateInstance()
 #endif
     };
 
+    const App::Metadata &metadata = App::AppMetadata::Get().GetMetadata();
+
     VkApplicationInfo appInfo  = {};
     appInfo.sType              = VK_STRUCTURE_TYPE_APPLICATION_INFO;
     appInfo.pApplicationName   = "B33::Rendering";
-    appInfo.applicationVersion = VK_MAKE_VERSION( 0, 1, 5 );
+    appInfo.applicationVersion = VK_MAKE_VERSION( metadata.AppVersion.Major, metadata.AppVersion.Minor, metadata.AppVersion.Patch );
     appInfo.pEngineName        = "AtlanticBeast";
-    appInfo.engineVersion      = VK_MAKE_VERSION( 0, 2, 0 );
+    appInfo.engineVersion      = VK_MAKE_VERSION( metadata.EngineVersion.Major, metadata.EngineVersion.Minor, metadata.EngineVersion.Patch );
     appInfo.apiVersion         = VK_API_VERSION_1_3;
 
     VkInstanceCreateInfo createInfo = {};
