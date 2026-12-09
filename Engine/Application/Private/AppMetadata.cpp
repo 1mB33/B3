@@ -71,12 +71,11 @@ bool AppMetadata::LoadMetadata( StringView metadataPath )
         }
         if ( buffer == "appName:" )
         {
-            // Get rid of the tag
-            metadataFile >> buffer;
             while ( true )
             {
+                metadataFile >> buffer;
                 metadata.AppName = ( metadata.AppName.empty() ? "" : metadata.AppName + " " ) + buffer;
-                if ( ( metadataFile >> buffer ).peek() != '\n' )
+                if ( metadataFile.peek() == '\n' )
                 {
                     break;
                 }
