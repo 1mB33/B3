@@ -1,7 +1,7 @@
 #!/bin/bash
 
 CMD_NOT_FOUND_RESULT=127
-dependencies=("cmake" "python3 --help" "make")
+dependencies=("cmake" "python3.10 --help" "make")
 root_file="./Scripts/Win32/CopyDLLPerProject.ps1"
 is_invalid=False
 
@@ -66,7 +66,7 @@ if [[ "$is_invalid" == True ]]; then
     
 fi
 
-python3 ./Scripts/BuildManagment.py "$@"
+python3.10 ./Scripts/BuildManagment.py "$@"
 
 result=$?
 if [[ "$result" != "0" ]]; then
