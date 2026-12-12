@@ -123,6 +123,12 @@ IF (CMAKE_SYSTEM_NAME STREQUAL "Darwin")
     FIND_PATH(MOLTENVK_INCLUDE_DIR vulkan/vulkan.h HINTS "/usr/local/include" "/usr/local/opt/molten-vk/include")
     FIND_LIBRARY(MOLTENVK_LIB NAMES MoltenVK PATHS "/usr/local/lib" "/usr/local/opt/molten-vk/lib")
 
+    IF (NOT MOLTENVK_INCLUDE_DIR)
+
+        MESSAGE(FATAL_ERROR "Could not find Vulkan headers. Please make sure it is installed.")
+
+    ENDIF()
+
     IF (NOT MOLTENVK_INCLUDE_DIR OR NOT MOLTENVK_LIB)
 
         MESSAGE(FATAL_ERROR "Could not find MoltenVK. Please make sure it is installed.")
